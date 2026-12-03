@@ -124,7 +124,10 @@ export default async function HomePage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-widest text-rabbit-primary">Tuesday</p>
-                    <p className="font-display text-xl font-extrabold">Hi Bunny 🐰</p>
+                    <p className="flex items-center gap-1.5 font-display text-xl font-extrabold">
+                      Hi Bunny
+                      <Rabbit size={22} mood="happy" />
+                    </p>
                   </div>
                   <Rabbit mood="cheer" size={54} />
                 </div>

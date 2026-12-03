@@ -21,7 +21,7 @@ export function SignInCard({ next = "/today", configured }: { next?: string; con
       toast({ kind: "error", title: "Couldn't start a session", description: "Please try again." });
       return;
     }
-    toast({ kind: "success", title: "Welcome in 🐰", description: "Your sample habits are ready to play with." });
+    toast({ kind: "success", title: "Welcome in", description: "Your sample habits are ready to play with." });
     startTransition(() => {
       router.push(next);
       router.refresh();

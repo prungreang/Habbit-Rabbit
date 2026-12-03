@@ -192,7 +192,7 @@ export async function ensureDemoUser(userId: string): Promise<DemoStore> {
         {
           id: uid("note"),
           user_id: userId,
-          title: "Welcome to Habit Rabbit 🐰",
+          title: "Welcome to Habit Rabbit",
           body: "There are no streaks here, nothing to lose. Tick something when it feels good.",
           kind: "info",
           read_at: null,

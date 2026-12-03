@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { Bell, BellRing, Check } from "lucide-react";
+import { Rabbit } from "./Rabbit";
 import type { Notification } from "@/lib/types";
 import { useToast } from "./ToastProvider";
 
@@ -87,7 +88,11 @@ export function NotificationsBell({ initial }: { initial: Notification[] }) {
               {items.map((n) => (
                 <li key={n.id} className={`flex gap-3 px-4 py-3 ${n.read_at ? "" : "bg-rabbit-primary/[.06]"}`}>
                   <span className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full ${KIND_STYLE[n.kind]}`}>
-                    <Bell aria-hidden="true" className="h-3.5 w-3.5" />
+                    {n.kind === "celebrate" ? (
+                      <Rabbit size={20} mood="cheer" />
+                    ) : (
+                      <Bell aria-hidden="true" className="h-3.5 w-3.5" />
+                    )}
                   </span>
                   <div className="min-w-0">
                     <p className="text-sm font-semibold leading-snug">{n.title}</p>

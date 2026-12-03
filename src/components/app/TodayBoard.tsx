@@ -125,8 +125,12 @@ export function TodayBoard({
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-rabbit-primary">{prettyDate(today)}</p>
-            <h1 id="today-heading" className="mt-1 text-3xl font-extrabold sm:text-4xl">
-              Hi {greetingName} <span aria-hidden="true">🐰</span>
+            <h1
+              id="today-heading"
+              className="mt-1 flex flex-wrap items-center gap-x-2 text-3xl font-extrabold sm:text-4xl"
+            >
+              Hi {greetingName}
+              <Rabbit size={38} mood="happy" className="inline-block shrink-0" />
             </h1>
             <p className="mt-1.5 max-w-lg text-sm muted sm:text-base">
               {encouragementFor(completedCount, plannedToday.length)}
