@@ -3,11 +3,9 @@ import Link from "next/link";
 import {
   ArrowRight,
   BarChart3,
-  CalendarDays,
   Check,
   Heart,
   Lock,
-  Search,
   ShieldCheck,
   Sparkles,
   UserRound,
@@ -28,29 +26,14 @@ const FEATURES = [
     body: "Add, edit, delete and check things off. Nothing is scored, nothing accumulates against you.",
   },
   {
-    icon: CalendarDays,
-    title: "A week you can change",
-    body: "See the whole week in one grid. Tick a day you forgot. Un-tick a day you misjudged. Both fine.",
-  },
-  {
     icon: BarChart3,
     title: "Reports you ask for",
     body: "A weekly summary that's honest about numbers and kind about the person. Private unless you share.",
   },
   {
-    icon: Search,
-    title: "Find anything fast",
-    body: "Search your habits in a keystroke, and export any week as a CSV whenever you want your data.",
-  },
-  {
     icon: UserRound,
     title: "Your profile, your choices",
     body: "Name, time zone, reminders, sharing — every switch is off by default and yours to flip.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Safe by design",
-    body: "Row-level security, role-based staff access, no public profiles. Only counts, never content, for admins.",
   },
 ];
 
