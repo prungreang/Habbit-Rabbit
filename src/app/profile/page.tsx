@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getAppData } from "@/lib/data";
 import { NavBar } from "@/components/NavBar";
 import { ProfileForm } from "@/components/app/ProfileForm";
+import { WeeklyProgressCard } from "@/components/app/WeeklyProgressCard";
 
 export const metadata: Metadata = {
   title: "Profile",
@@ -26,6 +27,9 @@ export default async function ProfilePage() {
         </p>
         <div className="mt-6">
           <ProfileForm profile={data.profile} mode={data.mode} />
+        </div>
+        <div className="mt-5">
+          <WeeklyProgressCard habits={data.habits} logs={data.logs} />
         </div>
       </main>
     </>
