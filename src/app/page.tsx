@@ -230,9 +230,6 @@ export default async function HomePage() {
             <Link href="/terms" className="transition-colors hover:text-rabbit-primary">
               Terms
             </Link>
-            <Link href="/demo" className="transition-colors hover:text-rabbit-primary">
-              How saving works
-            </Link>
             <Link href="/sign-in" className="transition-colors hover:text-rabbit-primary">
               Sign in
             </Link>

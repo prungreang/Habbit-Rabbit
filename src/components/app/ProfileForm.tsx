@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { LogOut, RotateCcw, Save } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, CloudUpload, LogOut, RotateCcw, Save } from "lucide-react";
 import type { Profile } from "@/lib/types";
 import { useToast } from "../ToastProvider";
 import { useTheme } from "../ThemeProvider";
@@ -155,6 +156,21 @@ export function ProfileForm({ profile, mode }: { profile: Profile; mode: "supaba
             Reset demo data
           </button>
         )}
+      </div>
+
+      <div className="card p-5 sm:p-6">
+        <h2 className="text-lg font-extrabold">Keeping your habits</h2>
+        <p className="mt-1 text-sm muted">
+          Where your progress is stored, what survives a refresh, and how to keep it for good.
+        </p>
+        <Link
+          href="/demo"
+          className="mt-3 inline-flex items-center gap-2 rounded-2xl border border-rabbit-primary/40 bg-rabbit-primary/[.08] px-4 py-2.5 text-sm font-bold text-[rgb(var(--ink))] transition-colors hover:bg-rabbit-primary/15"
+        >
+          <CloudUpload aria-hidden="true" className="h-4 w-4 text-rabbit-primary" />
+          Save Your Progress
+          <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+        </Link>
       </div>
     </form>
   );

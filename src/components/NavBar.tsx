@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { BarChart3, CalendarDays, House, ListTodo, Menu, ShieldCheck, UserRound, X } from "lucide-react";
+import { BarChart3, CalendarDays, CloudUpload, House, ListTodo, Menu, ShieldCheck, UserRound, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import { NotificationsBell } from "./NotificationsBell";
@@ -83,7 +83,12 @@ export function NavBar({
           className="animate-fade-up border-t border-[rgb(var(--line))] px-4 pb-4 pt-2 md:hidden"
         >
           <ul className="flex flex-col gap-1">
-            {[...links, { href: "/", label: "Home", icon: House }, { href: "/profile", label: "Profile", icon: UserRound }].map(
+            {[
+              ...links,
+              { href: "/", label: "Home", icon: House },
+              { href: "/profile", label: "Profile", icon: UserRound },
+              { href: "/demo", label: "Save Your Progress", icon: CloudUpload },
+            ].map(
               ({ href, label, icon: Icon }) => (
                 <li key={href}>
                   <Link

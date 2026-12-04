@@ -7,9 +7,9 @@ import { Rabbit } from "@/components/Rabbit";
 import { getSession } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Demo Mode",
+  title: "Save Your Progress",
   description:
-    "Habit Rabbit's demo runs without a database. Here's exactly where your habits live, how long they stay, and how to keep them for good.",
+    "Where your habits are saved, what survives a refresh, and how to keep your progress for good.",
   alternates: { canonical: "/demo" },
   robots: { index: true, follow: true },
 };
@@ -39,8 +39,8 @@ export default async function DemoPage() {
         <div className="flex items-center gap-4">
           <Rabbit mood="happy" size={68} className="shrink-0 animate-float-slow" />
           <div>
-            <h1 className="text-3xl font-extrabold sm:text-4xl">Where your progress lives</h1>
-            <p className="mt-1 text-sm muted">Demo mode, in plain words.</p>
+            <h1 className="text-3xl font-extrabold sm:text-4xl">Save your progress</h1>
+            <p className="mt-1 text-sm muted">Where your habits live, in plain words.</p>
           </div>
         </div>
 
