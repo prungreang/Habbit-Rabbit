@@ -227,6 +227,9 @@ export default async function HomePage() {
             <Link href="/privacy" className="transition-colors hover:text-rabbit-primary">
               Privacy
             </Link>
+            <Link href="/terms" className="transition-colors hover:text-rabbit-primary">
+              Terms
+            </Link>
             <Link href="/sign-in" className="transition-colors hover:text-rabbit-primary">
               Sign in
             </Link>

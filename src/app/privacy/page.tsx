@@ -297,6 +297,9 @@ export default function PrivacyPage() {
           <Link href="/contact" className="btn-ghost">
             Contact us
           </Link>
+          <Link href="/terms" className="btn-ghost">
+            Terms of Service
+          </Link>
         </div>
       </main>
     </div>
