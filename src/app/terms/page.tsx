@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const LAST_UPDATED = "December 3, 2026";
 const CONTACT_EMAIL = "hello@habit-rabbit.app";
 const OPERATOR = "the Habit Rabbit team";
-const JURISDICTION = "the State of California, USA";
+const JURISDICTION = "the United States";
 
 const SECTIONS = [
   { id: "short-version", title: "The short version" },
@@ -245,8 +245,9 @@ export default function TermsPage() {
 
           <Section id="law" title="Governing law">
             <p>
-              These terms are governed by the laws of {JURISDICTION}, without regard to its conflict-of-law rules. If
-              we ever end up in a dispute, the courts there would hear it.
+              These terms are governed by the laws of {JURISDICTION} and of the state or commonwealth you live in,
+              without regard to conflict-of-law rules. In practice that means a dispute would be handled under U.S.
+              law, in a court that has authority over where you live or where we operate.
             </p>
             <p className="mt-2">
               Before it ever got that far: please email us. Nearly everything is easier to fix in a message. If you
