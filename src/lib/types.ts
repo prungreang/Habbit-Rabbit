@@ -24,6 +24,8 @@ export interface Habit {
   emoji: string;
   weekdays: Weekday[];
   color: HabitColor;
+  /** Show a streak counter for this habit. Off by default — the app stays streak-free unless asked. */
+  show_streak: boolean;
   archived: boolean;
   sort_order: number;
   created_at: string;

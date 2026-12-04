@@ -51,7 +51,10 @@ export async function readStore(): Promise<DemoStore> {
   try {
     const { readFile } = await fs();
     const raw = await readFile(STORE_FILE, "utf8");
-    return { ...empty(), ...(JSON.parse(raw) as DemoStore) };
+    const store = { ...empty(), ...(JSON.parse(raw) as DemoStore) };
+    // habits written before show_streak existed default to no streak counter
+    store.habits = store.habits.map((h) => ({ ...h, show_streak: Boolean(h.show_streak) }));
+    return store;
   } catch {
     return empty();
   }
@@ -97,6 +100,7 @@ const SAMPLE_HABITS: Array<Omit<Habit, "id" | "user_id" | "created_at" | "update
     emoji: "💧",
     weekdays: [0, 1, 2, 3, 4, 5, 6],
     color: "secondary",
+    show_streak: false,
     archived: false,
     sort_order: 0,
   },
@@ -106,6 +110,7 @@ const SAMPLE_HABITS: Array<Omit<Habit, "id" | "user_id" | "created_at" | "update
     emoji: "🌿",
     weekdays: [1, 2, 3, 4, 5],
     color: "primary",
+    show_streak: false,
     archived: false,
     sort_order: 1,
   },
@@ -115,6 +120,7 @@ const SAMPLE_HABITS: Array<Omit<Habit, "id" | "user_id" | "created_at" | "update
     emoji: "📚",
     weekdays: [0, 1, 2, 3, 4, 5, 6],
     color: "accent",
+    show_streak: false,
     archived: false,
     sort_order: 2,
   },
@@ -124,6 +130,7 @@ const SAMPLE_HABITS: Array<Omit<Habit, "id" | "user_id" | "created_at" | "update
     emoji: "🧺",
     weekdays: [1, 3, 5],
     color: "primary",
+    show_streak: false,
     archived: false,
     sort_order: 3,
   },

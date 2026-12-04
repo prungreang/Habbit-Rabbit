@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { Flame, X } from "lucide-react";
 import type { Habit, HabitColor, Weekday } from "@/lib/types";
 import { WEEKDAY_LABELS } from "@/lib/utils";
 import { useToast } from "../ToastProvider";
@@ -31,6 +31,7 @@ export function HabitDialog({
   const [emoji, setEmoji] = useState("🥕");
   const [color, setColor] = useState<HabitColor>("primary");
   const [weekdays, setWeekdays] = useState<Weekday[]>([0, 1, 2, 3, 4, 5, 6]);
+  const [showStreak, setShowStreak] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const titleRef = useRef<HTMLInputElement>(null);
@@ -44,6 +45,7 @@ export function HabitDialog({
     setEmoji(habit?.emoji ?? "🥕");
     setColor(habit?.color ?? "primary");
     setWeekdays(habit?.weekdays ?? [0, 1, 2, 3, 4, 5, 6]);
+    setShowStreak(habit?.show_streak ?? false);
     setError(null);
     const t = window.setTimeout(() => titleRef.current?.focus(), 60);
     const onKey = (e: KeyboardEvent) => {
@@ -86,7 +88,14 @@ export function HabitDialog({
     }
     setSaving(true);
     setError(null);
-    const payload = { title, notes, emoji, color, weekdays: weekdays.length ? weekdays : [0, 1, 2, 3, 4, 5, 6] };
+    const payload = {
+      title,
+      notes,
+      emoji,
+      color,
+      show_streak: showStreak,
+      weekdays: weekdays.length ? weekdays : [0, 1, 2, 3, 4, 5, 6],
+    };
     const res = await fetch(isEdit ? `/api/habits/${habit!.id}` : "/api/habits", {
       method: isEdit ? "PATCH" : "POST",
       headers: { "Content-Type": "application/json" },
@@ -241,6 +250,41 @@ export function HabitDialog({
               })}
             </div>
             <p className="mt-1.5 text-xs muted">Leave none selected to show it every day.</p>
+          </fieldset>
+
+          <fieldset className="rounded-2xl border border-[rgb(var(--line))] bg-[rgb(var(--page))] p-3.5">
+            <legend className="sr-only">Streak counter</legend>
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="flex items-center gap-1.5 text-sm font-bold">
+                  <Flame aria-hidden="true" className="h-4 w-4 text-rabbit-accent" />
+                  Show a streak counter
+                </p>
+                <p className="mt-0.5 text-xs muted">
+                  Off by default. On, this habit shows how many planned days in a row you&apos;ve done it. Nothing
+                  is lost if it ends — rest days don&apos;t count against you.
+                </p>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={showStreak}
+                aria-label="Show a streak counter for this habit"
+                onClick={() => setShowStreak((v) => !v)}
+                className={`relative mt-0.5 inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors duration-200 ${
+                  showStreak
+                    ? "border-transparent bg-rabbit-primary"
+                    : "border-[rgb(var(--line))] bg-[rgb(var(--line))]"
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`inline-block h-4.5 w-4.5 rounded-full bg-white shadow-soft transition-transform duration-200 ${
+                    showStreak ? "translate-x-5.5" : "translate-x-1"
+                  }`}
+                />
+              </button>
+            </div>
           </fieldset>
 
           {preview}

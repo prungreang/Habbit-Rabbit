@@ -18,6 +18,8 @@ function parseHabitInput(body: unknown) {
     ? (b.weekdays.map(Number).filter((d) => Number.isInteger(d) && d >= 0 && d <= 6) as Weekday[])
     : ([0, 1, 2, 3, 4, 5, 6] as Weekday[]);
 
+  const showStreak = b.show_streak === true;
+
   if (title.length < 1 || title.length > 120) {
     return { error: "Give it a name between 1 and 120 characters." } as const;
   }
@@ -27,6 +29,7 @@ function parseHabitInput(body: unknown) {
       notes: notes || null,
       emoji,
       color,
+      show_streak: showStreak,
       weekdays: weekdays.length ? weekdays : ([0, 1, 2, 3, 4, 5, 6] as Weekday[]),
     },
   } as const;

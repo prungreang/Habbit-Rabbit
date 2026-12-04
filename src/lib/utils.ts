@@ -85,3 +85,54 @@ export function encouragementFor(completed: number, planned: number): string {
   if (completed < planned) return "Look at you go. Everything you did today counts, whatever's left can wait.";
   return "You did everything you planned today. Take a moment to feel good about that.";
 }
+
+/**
+ * Streak length for one habit, ending at the most recent scheduled day.
+ *
+ * Only days the habit is actually planned for can break a streak — a rest day in between
+ * is skipped, not counted as a miss. Today is forgiving: if the habit is planned for today
+ * and not done yet, the streak is measured up to yesterday, so the number doesn't look
+ * lost first thing in the morning. Returns 0 when nothing has been done yet.
+ */
+export function streakFor({
+  dates,
+  weekdays,
+  today,
+  lookBackDays = 730,
+}: {
+  /** Completed days (YYYY-MM-DD) for the habit. */
+  dates: Iterable<string>;
+  /** Weekdays the habit is planned for, 0 = Sunday. */
+  weekdays: number[];
+  /** Today, YYYY-MM-DD in the user's own day. */
+  today: string;
+  lookBackDays?: number;
+}): number {
+  const done = dates instanceof Set ? (dates as Set<string>) : new Set(dates);
+  if (done.size === 0) return 0;
+  const planned = weekdays.length ? new Set(weekdays) : new Set([0, 1, 2, 3, 4, 5, 6]);
+
+  let streak = 0;
+  let cursor = today;
+
+  for (let step = 0; step < lookBackDays; step += 1) {
+    const weekday = fromISODate(cursor).getDay();
+    if (!planned.has(weekday)) {
+      cursor = addDays(cursor, -1);
+      continue;
+    }
+    if (done.has(cursor)) {
+      streak += 1;
+      cursor = addDays(cursor, -1);
+      continue;
+    }
+    if (step === 0) {
+      // not done yet today — the streak runs up to yesterday
+      cursor = addDays(cursor, -1);
+      continue;
+    }
+    break;
+  }
+
+  return streak;
+}

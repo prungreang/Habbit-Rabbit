@@ -31,6 +31,7 @@ export async function PATCH(request: Request, { params }: Params) {
     const days = body.weekdays.map(Number).filter((d) => Number.isInteger(d) && d >= 0 && d <= 6) as Weekday[];
     patch.weekdays = days.length ? days : [0, 1, 2, 3, 4, 5, 6];
   }
+  if (typeof body.show_streak === "boolean") patch.show_streak = body.show_streak;
   if (typeof body.archived === "boolean") patch.archived = body.archived;
 
   if (Object.keys(patch).length === 0) {

@@ -2,9 +2,9 @@
 
 import { useCallback, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Pencil, Plus, Search, Sparkles, Trash2, Undo2 } from "lucide-react";
+import { Check, Flame, Pencil, Plus, Search, Sparkles, Trash2, Undo2 } from "lucide-react";
 import type { Habit, HabitLog } from "@/lib/types";
-import { encouragementFor, prettyDate, toISODate } from "@/lib/utils";
+import { encouragementFor, prettyDate, streakFor, toISODate } from "@/lib/utils";
 import { Rabbit } from "../Rabbit";
 import { Celebration } from "../Celebration";
 import { ConfirmDialog } from "../ConfirmDialog";
@@ -76,6 +76,19 @@ export function TodayBoard({
   }, [plannedToday, query, doneToday]);
 
   const completedCount = plannedToday.filter((h) => doneToday.has(h.id)).length;
+
+  // Only habits that opted in get a counter. Built from completed logs, per habit.
+  const streakByHabit = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const habit of habits) {
+      if (!habit.show_streak) continue;
+      const dates = new Set(
+        logs.filter((l) => l.habit_id === habit.id && l.completed).map((l) => l.log_date),
+      );
+      map.set(habit.id, streakFor({ dates, weekdays: habit.weekdays, today }));
+    }
+    return map;
+  }, [habits, logs, today]);
 
   const toggle = useCallback(
     async (habit: Habit) => {
@@ -222,6 +235,17 @@ export function TodayBoard({
                       {habit.title}
                     </p>
                     {habit.notes && <p className="truncate text-xs muted sm:text-sm">{habit.notes}</p>}
+                    {habit.show_streak && (
+                      <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-rabbit-accent">
+                        <Flame aria-hidden="true" className="h-3.5 w-3.5" />
+                        {(() => {
+                          const streak = streakByHabit.get(habit.id) ?? 0;
+                          return streak > 0
+                            ? `${streak} ${streak === 1 ? "day" : "days"} in a row`
+                            : "Starting fresh";
+                        })()}
+                      </p>
+                    )}
                   </div>
 
                   <div className="flex shrink-0 items-center gap-0.5 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
