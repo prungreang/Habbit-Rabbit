@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSession } from "@/lib/data";
 import { mutateStore } from "@/lib/demo-store";
-import { createAdminSupabase } from "@/lib/supabase";
+import { createAdminSupabase, createServerSupabase, isSupabaseConfigured } from "@/lib/supabase";
 import { uid } from "@/lib/utils";
 import type { ContactMessage } from "@/lib/types";
 
@@ -9,6 +9,13 @@ export const runtime = "nodejs";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/**
+ * Contact form.
+ *
+ * Anyone may write, signed in or not. The RLS policy `contact: insert any` allows that, so the
+ * form writes with the publishable key alone — the service_role key is used only when it happens
+ * to be configured, as a belt-and-braces path. Nobody needs to hand out a secret for this to work.
+ */
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
   const name = typeof body.name === "string" ? body.name.trim() : "";
@@ -27,21 +34,24 @@ export async function POST(request: Request) {
   // Silently accept bot submissions so they don't learn the honeypot exists.
   if (honeypot) return NextResponse.json({ ok: true });
 
-  const session = await getSession();
-  const admin = createAdminSupabase();
+  if (isSupabaseConfigured()) {
+    const session = await getSession();
+    const writer = createAdminSupabase() ?? (await createServerSupabase());
 
-  if (admin) {
-    const { error } = await admin.from("contact_messages").insert({
-      user_id: session?.mode === "supabase" ? session.userId : null,
-      name,
-      email,
-      subject,
-      message,
-    });
-    if (error) return NextResponse.json({ error: "We couldn't save that. Please try again." }, { status: 500 });
-    return NextResponse.json({ ok: true });
+    if (writer) {
+      const { error } = await writer.from("contact_messages").insert({
+        user_id: session?.mode === "supabase" ? session.userId : null,
+        name,
+        email,
+        subject,
+        message,
+      });
+      if (error) return NextResponse.json({ error: "We couldn't save that. Please try again." }, { status: 500 });
+      return NextResponse.json({ ok: true });
+    }
   }
 
+  const session = await getSession();
   const record = await mutateStore((store) => {
     const created: ContactMessage = {
       id: uid("msg"),
