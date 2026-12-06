@@ -37,7 +37,7 @@ const FEATURES = [
   },
 ];
 
-const NO_LIST = ["No streaks unless you ask", "No leaderboards", "No red \"you missed it\"", "No guilt notifications"];
+const NO_LIST = ["No streaks unless you ask", "No red \"you missed it\"", "No guilt notifications"];
 
 export default async function HomePage() {
   const session = await getSession();

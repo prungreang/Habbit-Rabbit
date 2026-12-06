@@ -13,8 +13,10 @@ export async function GET(request: Request) {
     return NextResponse.redirect(new URL("/sign-in", url.origin));
   }
 
+  // Landing here without a code is normal: the browser was already signed in, or the
+  // sign-in link was opened twice. Send them on quietly instead of showing an error.
   if (!code) {
-    return NextResponse.redirect(new URL("/sign-in?error=missing_code", url.origin));
+    return NextResponse.redirect(new URL("/sign-in", url.origin));
   }
 
   const { error } = await supabase.auth.exchangeCodeForSession(code);

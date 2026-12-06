@@ -3,7 +3,15 @@ import { createServerClient } from "@supabase/ssr";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 export const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
-export const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+/**
+ * The browser-safe Supabase key.
+ *
+ * Newer Supabase projects hand out a `sb_publishable_…` key instead of the older JWT
+ * `anon` key. They do the same job (public, protected by RLS), so accept either name.
+ */
+export const SUPABASE_ANON_KEY =
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 /** True when the project has Supabase credentials; otherwise the app runs in local demo mode. */
 export function isSupabaseConfigured(): boolean {
