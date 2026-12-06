@@ -79,10 +79,20 @@ with four sample habits and three weeks of history so every screen has something
 ## Connect Supabase (real accounts, Google login, persistent data)
 
 1. Create a project at [supabase.com](https://supabase.com).
-2. Run `supabase/migrations/0001_init.sql` in the SQL editor. It creates six tables —
-   `profiles`, `habits`, `habit_logs`, `notifications`, `contact_messages`, `weekly_reports` —
-   the `handle_new_user` trigger that fills `profiles` on first Google sign-in, and RLS policies
-   (owners see their own rows; `admin`/`moderator` see counts and contact messages).
+2. Run these migrations in the SQL editor, **in this order**:
+
+   | File | What it does |
+   | --- | --- |
+   | `0001_init.sql` | Six tables — `profiles`, `habits`, `habit_logs`, `notifications`, `contact_messages`, `weekly_reports` — plus the `handle_new_user` trigger that fills `profiles` on first sign-in, and RLS policies (owners see their own rows; `admin`/`moderator` see counts and contact messages). |
+   | `0003_habit_show_streak.sql` | Adds the per-habit `show_streak` opt-in column. |
+   | `0004_grants.sql` | Table privileges for `anon` and `authenticated`. **Do not skip this.** |
+
+   > **Why `0004_grants.sql` is not optional.** Supabase grants API-role privileges automatically
+   > for tables created from the dashboard, but not for tables created by SQL pasted into the
+   > editor. Without the grants every request fails with
+   > `42501 permission denied for table <name>`, even though the tables and policies exist.
+   > RLS still decides which rows a role may see — the grants only let the role reach the table.
+
 3. **Authentication → Providers → Google**: add your OAuth client ID/secret, and set the callback
    to `https://<project>.supabase.co/auth/v1/callback`.
 4. **Authentication → URL Configuration**: Site URL = your site, Redirect URLs include
@@ -91,10 +101,13 @@ with four sample habits and three weeks of history so every screen has something
 
    ```env
    NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
-   SUPABASE_SERVICE_ROLE_KEY=eyJ...   # server-only, used by the contact form
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...   # or NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
    NEXT_PUBLIC_SITE_URL=https://your-domain.com
    ```
+
+   `SUPABASE_SERVICE_ROLE_KEY` is **optional**. The contact form writes with the publishable key
+   under the `contact: insert any` policy, so signed-out visitors can send a message without a
+   secret being configured anywhere.
 
 6. Restart. Every route switches from demo mode to Supabase automatically — there is no code to
    change. To make yourself an admin:
@@ -119,6 +132,18 @@ Add the same environment variables in **Project → Settings → Environment Var
 `NEXT_PUBLIC_SITE_URL` to the production domain (used for canonical URLs, OG images and the
 sitemap). `vercel.json` already sets sensible security headers. Nothing else is required — the
 build is plain `next build`.
+
+Two things that catch people out:
+
+- **Tick Production, Preview *and* Development** for every variable. `NEXT_PUBLIC_*` values are
+  baked in at build time, so a variable scoped to one environment leaves the others in demo mode.
+- **Redeploy after adding them**, and untick *Use existing build cache* if it is offered — a cached
+  build keeps the old compiled values.
+
+And on the Supabase side, **Authentication → URL Configuration** must have the production domain as
+the **Site URL**, with `https://<your-domain>/auth/callback` in the redirect list. Supabase silently
+falls back to the Site URL for any `redirect_to` that is not on the list, which looks like a
+sign-in loop or a bounce to `localhost`.
 
 ## Analytics (Umami)
 
