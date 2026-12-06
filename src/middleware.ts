@@ -19,7 +19,9 @@ function withSecurityHeaders(response: NextResponse, request: NextRequest): Next
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   headers.set("X-Frame-Options", "SAMEORIGIN");
-  headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), interest-cohort=()");
+  // `interest-cohort` was removed from the spec when Google dropped FLoC; browsers log it as an
+  // unrecognised feature, so it is deliberately not listed here.
+  headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   headers.set("Cross-Origin-Opener-Policy", "same-origin");
   // Only meaningful over HTTPS — on plain http it would be ignored, and locally it just adds noise.
   if (isHttps) {
