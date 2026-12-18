@@ -3,14 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { BarChart3, CalendarDays, CloudUpload, House, ListTodo, Menu, ShieldCheck, UserRound, X } from "lucide-react";
+import { BarChart3, CalendarDays, CloudUpload, House, Menu, ShieldCheck, UserRound, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import { NotificationsBell } from "./NotificationsBell";
 import type { Notification, Role } from "@/lib/types";
 
 const LINKS = [
-  { href: "/today", label: "Today", icon: ListTodo },
   { href: "/week", label: "Week", icon: CalendarDays },
   { href: "/insights", label: "Insights", icon: BarChart3 },
 ];

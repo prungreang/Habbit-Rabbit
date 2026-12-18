@@ -198,7 +198,7 @@ export default async function HomePage() {
                   {[
                     { icon: Heart, text: "Celebrates one check-off as much as ten" },
                     { icon: Lock, text: "Private by default, sharing is opt-in" },
-                    { icon: ShieldCheck, text: "Your privacy, your choices — in everything" },
+                    { icon: ShieldCheck, text: "Your privacy, your choices, in everything" },
                     { icon: BarChart3, text: "Reports only when you ask for one" },
                   ].map(({ icon: Icon, text }) => (
                     <li key={text} className="flex items-start gap-2.5 text-sm">
@@ -259,9 +259,6 @@ export default async function HomePage() {
             </Link>
             <Link href="/sign-in" className="transition-colors hover:text-rabbit-primary">
               Sign in
-            </Link>
-            <Link href="/today" className="transition-colors hover:text-rabbit-primary">
-              Today
             </Link>
             <a
               href="https://github.com/prungreang/Habbit-Rabbit"
