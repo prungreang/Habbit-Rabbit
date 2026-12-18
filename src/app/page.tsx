@@ -263,6 +263,15 @@ export default async function HomePage() {
             <Link href="/today" className="transition-colors hover:text-rabbit-primary">
               Today
             </Link>
+            <a
+              href="https://github.com/prungreang/Habbit-Rabbit"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 transition-colors hover:text-rabbit-primary"
+            >
+              <GitHubMark />
+              GitHub
+            </a>
           </nav>
         </div>
       </footer>
