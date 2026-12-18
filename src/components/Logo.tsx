@@ -6,7 +6,7 @@ export function Logo({ href = "/", compact = false }: { href?: string; compact?:
     <Link
       href={href}
       className="group inline-flex items-center gap-2 rounded-2xl px-1 py-1 transition-colors hover:bg-rabbit-primary/10"
-      aria-label="Habit Rabbit — home"
+      aria-label={href === "/today" ? "Habit Rabbit — today" : "Habit Rabbit — home"}
     >
       <span className="transition-transform duration-300 group-hover:-rotate-6">
         <Rabbit size={compact ? 30 : 36} mood="happy" />

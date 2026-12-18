@@ -33,7 +33,7 @@ export function NavBar({
   return (
     <header className="sticky top-0 z-50 border-b border-[rgb(var(--line))] bg-[rgb(var(--page))]/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-        <Logo />
+        <Logo href="/today" />
 
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {links.map(({ href, label, icon: Icon }) => {
