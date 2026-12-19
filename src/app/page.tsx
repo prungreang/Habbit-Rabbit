@@ -72,7 +72,7 @@ export default async function HomePage() {
                 A habit tracker with no streak to lose
               </span>
               <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-                Small wins.
+                Small wins.{" "}
                 <br />
                 <span className="bg-gradient-to-r from-[#A21CAF] via-purple-600 to-[#0369A1] bg-clip-text text-transparent dark:from-[#F0ABFC] dark:via-purple-300 dark:to-[#7DD3FC]">
                   Zero pressure.
