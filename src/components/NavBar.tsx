@@ -95,7 +95,7 @@ export function NavBar({
                     onClick={() => setOpen(false)}
                     className="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-[rgb(var(--ink))] transition-colors hover:bg-rabbit-primary/10"
                   >
-                    <Icon aria-hidden="true" className="h-4 w-4 text-rabbit-primary" />
+                    <Icon aria-hidden="true" className="h-4 w-4 text-rabbit-primary-ink" />
                     {label}
                   </Link>
                 </li>

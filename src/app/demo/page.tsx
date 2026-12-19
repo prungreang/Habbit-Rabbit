@@ -5,6 +5,7 @@ import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Rabbit } from "@/components/Rabbit";
 import { getSession } from "@/lib/data";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Save Your Progress",
@@ -36,6 +37,7 @@ export default async function DemoPage() {
       </header>
 
       <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-4 pb-20 pt-4 sm:px-6">
+        <Reveal first>
         <div className="flex items-center gap-4">
           <Rabbit mood="happy" size={68} className="shrink-0 animate-float-slow" />
           <div>
@@ -50,9 +52,9 @@ export default async function DemoPage() {
           }`}
         >
           {mode === "supabase" ? (
-            <ShieldCheck aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-rabbit-secondary" />
+            <ShieldCheck aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-rabbit-secondary-ink" />
           ) : (
-            <Clock aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-rabbit-accent" />
+            <Clock aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-rabbit-accent-ink" />
           )}
           <div>
             <p className="text-sm font-bold">
@@ -109,14 +111,14 @@ export default async function DemoPage() {
             </p>
             <ul className="mt-3 space-y-2">
               <li className="flex gap-2">
-                <Lock aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-rabbit-primary" />
+                <Lock aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-rabbit-primary-ink" />
                 <span>
                   <strong>Accounts</strong> give each person their own private space, protected by per-user access
                   rules — nobody can read another member&apos;s habits.
                 </span>
               </li>
               <li className="flex gap-2">
-                <ShieldCheck aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-rabbit-secondary" />
+                <ShieldCheck aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-rabbit-secondary-ink" />
                 <span>
                   <strong>A database</strong> keeps your history across devices, restarts and deployments, and lets
                   you export it whenever you like.
@@ -140,7 +142,7 @@ export default async function DemoPage() {
 
           <Section title="A note on streaks">
             <p className="flex items-start gap-2">
-              <Flame aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-rabbit-accent" />
+              <Flame aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-rabbit-accent-ink" />
               <span>
                 Habit Rabbit has no streaks unless you switch one on, habit by habit, in its settings. Saving your
                 progress never depends on a streak, and nothing is lost when one ends.
@@ -166,6 +168,7 @@ export default async function DemoPage() {
           <Sparkles aria-hidden="true" className="h-3.5 w-3.5" />
           Saved the moment you do it — no save button, ever.
         </p>
+        </Reveal>
       </main>
     </div>
   );

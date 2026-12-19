@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { canManage, getAppData, getStaffOverview } from "@/lib/data";
 import { NavBar } from "@/components/NavBar";
 import { AdminDashboard } from "@/components/app/AdminDashboard";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Admin",
@@ -24,12 +25,14 @@ export default async function AdminPage() {
     <>
       <NavBar notifications={data.notifications} role={data.profile.role} />
       <main id="main" className="mx-auto w-full max-w-6xl px-4 pb-24 pt-6 sm:px-6 sm:pt-8">
+        <Reveal first>
         <AdminDashboard
           rows={overview.rows}
           messages={overview.messages}
           totals={overview.totals}
           viewerRole={data.profile.role}
         />
+        </Reveal>
       </main>
     </>
   );

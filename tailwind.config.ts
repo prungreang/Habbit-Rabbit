@@ -7,9 +7,17 @@ const config: Config = {
     extend: {
       colors: {
         rabbit: {
+          // Decorative brand tints. On their own these are far too light to carry
+          // text (white on #E879F9 is 2.5:1, text in it on white is 2.5:1), so text
+          // uses the `*-ink` shades below, which pass WCAG AA at 4.5:1.
           primary: "#E879F9",
           secondary: "#38BDF8",
           accent: "#FBBF24",
+          // Accessible text/icon shades: 5.9:1 and 5.5:1 on the page, 6.3:1 and
+          // 5.9:1 on a white card, and white text on them reads 6.3:1 / 7.0:1.
+          "primary-ink": "#A21CAF",
+          "secondary-ink": "#0369A1",
+          "accent-ink": "#92400E",
           bg: "#FDF4FF",
           ink: "#1E1B4B",
           // soft surfaces tuned for light mode

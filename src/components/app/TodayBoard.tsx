@@ -137,7 +137,7 @@ export function TodayBoard({
       <section aria-labelledby="today-heading" className="space-y-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-rabbit-primary">{prettyDate(today)}</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-rabbit-primary-ink">{prettyDate(today)}</p>
             <h1
               id="today-heading"
               className="mt-1 flex flex-wrap items-center gap-x-2 text-3xl font-extrabold sm:text-4xl"
@@ -236,7 +236,7 @@ export function TodayBoard({
                     </p>
                     {habit.notes && <p className="truncate text-xs muted sm:text-sm">{habit.notes}</p>}
                     {habit.show_streak && (
-                      <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-rabbit-accent">
+                      <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-rabbit-accent-ink">
                         <Flame aria-hidden="true" className="h-3.5 w-3.5" />
                         {(() => {
                           const streak = streakByHabit.get(habit.id) ?? 0;
@@ -256,7 +256,7 @@ export function TodayBoard({
                         setDialogOpen(true);
                       }}
                       aria-label={`Edit ${habit.title}`}
-                      className="rounded-full p-2 muted transition hover:bg-rabbit-secondary/15 hover:text-rabbit-secondary"
+                      className="rounded-full p-2 muted transition hover:bg-rabbit-secondary/15 hover:text-rabbit-secondary-ink"
                     >
                       <Pencil aria-hidden="true" className="h-4 w-4" />
                     </button>
@@ -307,7 +307,7 @@ export function TodayBoard({
         )}
 
         {completedCount > 0 && (
-          <p className="flex items-center justify-center gap-1.5 pt-1 text-xs font-semibold text-rabbit-primary">
+          <p className="flex items-center justify-center gap-1.5 pt-1 text-xs font-semibold text-rabbit-primary-ink">
             <Sparkles aria-hidden="true" className="h-3.5 w-3.5" />
             Everything you did today counts — even the one thing.
           </p>

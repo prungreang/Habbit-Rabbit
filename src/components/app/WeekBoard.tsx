@@ -71,7 +71,7 @@ export function WeekBoard({ habits, logs }: { habits: Habit[]; logs: HabitLog[] 
     <section className="space-y-5" aria-labelledby="week-heading">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-rabbit-secondary">Week view</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-rabbit-secondary-ink">Week view</p>
           <h1 id="week-heading" className="mt-1 text-3xl font-extrabold sm:text-4xl">
             {weekOfLabel(weekStart)}
           </h1>
@@ -106,7 +106,7 @@ export function WeekBoard({ habits, logs }: { habits: Habit[]; logs: HabitLog[] 
           >
             <ChevronRight aria-hidden="true" className="h-4 w-4" />
           </button>
-          <button type="button" onClick={exportCsv} className="btn-ghost px-3" aria-label="Export this week as CSV">
+          <button type="button" onClick={exportCsv} className="btn-ghost px-3" aria-label={`Export the week of ${weekOfLabel(weekStart)} as a CSV file`}>
             <Download aria-hidden="true" className="h-4 w-4" />
           </button>
         </div>
@@ -120,8 +120,8 @@ export function WeekBoard({ habits, logs }: { habits: Habit[]; logs: HabitLog[] 
           return (
             <div key={iso} className="card p-4">
               <div className="mb-2 flex items-center justify-between">
-                <h2 className={`text-sm font-extrabold ${isToday(iso) ? "text-rabbit-primary" : ""}`}>
-                  {prettyDate(iso)} {isToday(iso) && <span className="chip ml-1 bg-rabbit-primary/15 text-rabbit-primary">Today</span>}
+                <h2 className={`text-sm font-extrabold ${isToday(iso) ? "text-rabbit-primary-ink" : ""}`}>
+                  {prettyDate(iso)} {isToday(iso) && <span className="chip ml-1 bg-rabbit-primary/15 text-rabbit-primary-ink">Today</span>}
                 </h2>
                 <span className="text-xs font-bold muted">
                   {done}/{planned.length}
@@ -174,7 +174,7 @@ export function WeekBoard({ habits, logs }: { habits: Habit[]; logs: HabitLog[] 
                   <span className="block text-[11px] font-bold uppercase tracking-wider muted">
                     {new Date(`${iso}T12:00:00`).toLocaleDateString(undefined, { weekday: "short" })}
                   </span>
-                  <span className={`mt-0.5 block text-sm font-extrabold ${isToday(iso) ? "text-rabbit-primary" : ""}`}>
+                  <span className={`mt-0.5 block text-sm font-extrabold ${isToday(iso) ? "text-rabbit-primary-ink" : ""}`}>
                     {shortDate(iso).replace(/^\w+ /, "")}
                   </span>
                 </th>

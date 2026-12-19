@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getAppData } from "@/lib/data";
 import { NavBar } from "@/components/NavBar";
 import { TodayBoard } from "@/components/app/TodayBoard";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Today",
@@ -21,7 +22,9 @@ export default async function TodayPage() {
     <>
       <NavBar notifications={data.notifications} role={data.profile.role} />
       <main id="main" className="mx-auto w-full max-w-3xl px-4 pb-24 pt-6 sm:px-6 sm:pt-8">
+        <Reveal first>
         <TodayBoard habits={data.habits} logs={data.logs} greetingName={firstName} />
+        </Reveal>
       </main>
     </>
   );

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Rabbit } from "@/components/Rabbit";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -46,6 +47,7 @@ export default function TermsPage() {
       </header>
 
       <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-4 pb-20 pt-4 sm:px-6">
+        <Reveal first>
         <div className="flex items-center gap-4">
           <Rabbit mood="happy" size={68} className="shrink-0 animate-float-slow" />
           <div>
@@ -67,7 +69,7 @@ export default function TermsPage() {
               <li key={s.id}>
                 <a
                   href={`#${s.id}`}
-                  className="text-sm font-semibold text-rabbit-secondary underline-offset-4 transition-colors hover:text-rabbit-primary hover:underline"
+                  className="text-sm font-semibold text-rabbit-secondary-ink underline-offset-4 transition-colors hover:text-rabbit-primary-ink hover:underline"
                 >
                   {s.title}
                 </a>
@@ -268,11 +270,11 @@ export default function TermsPage() {
           <Section id="contact" title="How to contact us">
             <p>
               Questions about these terms? Email <EmailLink /> or use the{" "}
-              <Link href="/contact" className="font-semibold text-rabbit-secondary underline-offset-4 hover:underline">
+              <Link href="/contact" className="font-semibold text-rabbit-secondary-ink underline-offset-4 hover:underline">
                 contact form
               </Link>
               . Our{" "}
-              <Link href="/privacy" className="font-semibold text-rabbit-secondary underline-offset-4 hover:underline">
+              <Link href="/privacy" className="font-semibold text-rabbit-secondary-ink underline-offset-4 hover:underline">
                 Privacy Policy
               </Link>{" "}
               explains what we do with your data.
@@ -293,6 +295,7 @@ export default function TermsPage() {
             Privacy Policy
           </Link>
         </div>
+        </Reveal>
       </main>
     </div>
   );
@@ -313,7 +316,7 @@ function EmailLink() {
   return (
     <a
       href={`mailto:${CONTACT_EMAIL}`}
-      className="font-semibold text-rabbit-primary underline-offset-4 hover:underline"
+      className="font-semibold text-rabbit-primary-ink underline-offset-4 hover:underline"
     >
       {CONTACT_EMAIL}
     </a>

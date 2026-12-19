@@ -18,8 +18,9 @@ export function Rabbit({ mood = "happy", size = 96, className, ...rest }: Rabbit
       width={size}
       height={size}
       viewBox="0 0 120 120"
-      role="img"
-      aria-label={`Rabbit mascot, ${mood}`}
+      /* Decorative by default: the mascot adds warmth, not information, so screen
+         readers skip it. Pass an aria-label where the art is the only content. */
+      {...(rest["aria-label"] ? { role: "img" } : { "aria-hidden": true })}
       className={className}
       {...rest}
     >

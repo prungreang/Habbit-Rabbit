@@ -3,8 +3,31 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Flame, X } from "lucide-react";
 import type { Habit, HabitColor, Weekday } from "@/lib/types";
-import { WEEKDAY_LABELS } from "@/lib/utils";
+import { WEEKDAY_LABELS, WEEKDAY_NAMES } from "@/lib/utils";
 import { useToast } from "../ToastProvider";
+
+
+/** Arrow-key navigation for a radiogroup, the way native radios behave. */
+function arrowMove<T>(
+  event: React.KeyboardEvent,
+  options: readonly T[],
+  current: T,
+  select: (value: T) => void,
+) {
+  const keys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"];
+  if (!keys.includes(event.key)) return;
+  event.preventDefault();
+  const index = options.indexOf(current);
+  let next = index;
+  if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % options.length;
+  if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index - 1 + options.length) % options.length;
+  if (event.key === "Home") next = 0;
+  if (event.key === "End") next = options.length - 1;
+  select(options[next]);
+  // Keep focus on the newly selected radio.
+  const group = (event.currentTarget as HTMLElement).querySelectorAll<HTMLElement>('[role="radio"]');
+  group[next]?.focus();
+}
 
 const EMOJIS = ["🥕", "💧", "🌿", "📚", "🧘", "🏃", "🎨", "🎵", "🧺", "☀️", "🌙", "🍎", "✍️", "🫶", "🧠", "🪴"];
 
@@ -182,7 +205,12 @@ export function HabitDialog({
 
           <fieldset>
             <legend className="label">Pick an icon</legend>
-            <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Habit icon">
+            <div
+              className="flex flex-wrap gap-1.5"
+              role="radiogroup"
+              aria-label="Habit icon"
+              onKeyDown={(event) => arrowMove(event, EMOJIS, emoji, setEmoji)}
+            >
               {EMOJIS.map((e) => (
                 <button
                   key={e}
@@ -190,6 +218,8 @@ export function HabitDialog({
                   role="radio"
                   aria-checked={emoji === e}
                   aria-label={`Icon ${e}`}
+                  /* A radio group is one tab stop: arrows move between choices. */
+                  tabIndex={emoji === e ? 0 : -1}
                   onClick={() => setEmoji(e)}
                   className={`grid h-10 w-10 place-items-center rounded-xl border text-lg transition-all duration-200 hover:-translate-y-0.5 ${
                     emoji === e
@@ -205,13 +235,21 @@ export function HabitDialog({
 
           <fieldset>
             <legend className="label">Colour</legend>
-            <div className="flex gap-2" role="radiogroup" aria-label="Habit colour">
+            <div
+              className="flex gap-2"
+              role="radiogroup"
+              aria-label="Habit colour"
+              onKeyDown={(event) =>
+                arrowMove(event, COLORS.map((c) => c.key), color, (key) => setColor(key as HabitColor))
+              }
+            >
               {COLORS.map((c) => (
                 <button
                   key={c.key}
                   type="button"
                   role="radio"
                   aria-checked={color === c.key}
+                  tabIndex={color === c.key ? 0 : -1}
                   onClick={() => setColor(c.key)}
                   className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all ${
                     color === c.key
@@ -228,7 +266,7 @@ export function HabitDialog({
 
           <fieldset>
             <legend className="label">Which days?</legend>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Days this habit is planned">
               {WEEKDAY_LABELS.map((label, index) => {
                 const day = index as Weekday;
                 const on = weekdays.includes(day);
@@ -237,6 +275,7 @@ export function HabitDialog({
                     key={label}
                     type="button"
                     aria-pressed={on}
+                    aria-label={WEEKDAY_NAMES[index]}
                     onClick={() => toggleDay(day)}
                     className={`min-w-11 rounded-full border px-3 py-2 text-xs font-bold transition-all ${
                       on
@@ -257,7 +296,7 @@ export function HabitDialog({
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="flex items-center gap-1.5 text-sm font-bold">
-                  <Flame aria-hidden="true" className="h-4 w-4 text-rabbit-accent" />
+                  <Flame aria-hidden="true" className="h-4 w-4 text-rabbit-accent-ink" />
                   Show a streak counter
                 </p>
                 <p className="mt-0.5 text-xs muted">

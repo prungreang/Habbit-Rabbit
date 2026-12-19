@@ -57,16 +57,43 @@
     background: rgba(232, 121, 249, 0.3);
   }
 
+  /* Focus must be visible against pastel surfaces: #0369A1 reads 5.5:1 on the
+     page, where the old sky-400 ring was 2.0:1. */
   :focus-visible {
-    outline: 3px solid rgb(56 189 248);
+    outline: 3px solid #0369a1;
     outline-offset: 2px;
     border-radius: 0.75rem;
+  }
+  .dark :focus-visible {
+    outline-color: #7dd3fc;
   }
 
   h1,
   h2,
   h3 {
     @apply font-display tracking-tight;
+  }
+
+  /* Brand text. The pastel brand colours are decorative: as text they measure
+     about 2.3:1 on the page, well under WCAG AA's 4.5:1. These ink shades pass in
+     light mode, and the bright tints come back in dark mode, where they read 10:1. */
+  .text-rabbit-primary-ink {
+    color: #a21caf;
+  }
+  .text-rabbit-secondary-ink {
+    color: #0369a1;
+  }
+  .text-rabbit-accent-ink {
+    color: #92400e;
+  }
+  .dark .text-rabbit-primary-ink {
+    color: #f0abfc;
+  }
+  .dark .text-rabbit-secondary-ink {
+    color: #7dd3fc;
+  }
+  .dark .text-rabbit-accent-ink {
+    color: #fcd34d;
   }
 }
 
@@ -91,9 +118,10 @@
       transition-all duration-200 ease-out active:scale-[.97] disabled:pointer-events-none disabled:opacity-50;
   }
 
+  /* Pastel-on-pastel was 2.5:1; this darker gradient reads 6.3:1 to 7.0:1 with white text. */
   .btn-primary {
     @apply btn text-white shadow-soft;
-    background-image: linear-gradient(120deg, #e879f9, #c084fc 55%, #38bdf8);
+    background-image: linear-gradient(120deg, #a21caf, #7e22ce 55%, #0369a1);
   }
   .btn-primary:hover {
     filter: brightness(1.05);
@@ -128,15 +156,17 @@
     color: rgb(var(--ink));
   }
   .field::placeholder {
-    color: rgb(var(--ink-muted) / 0.8);
+    /* Full-strength muted, not 80%: placeholders are text and must reach 4.5:1. */
+    color: rgb(var(--ink-muted));
+    opacity: 1;
   }
   .field:hover {
     border-color: rgba(232, 121, 249, 0.45);
   }
-  .field:focus {
-    border-color: #38bdf8;
-    outline: none;
-    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18);
+  .field:focus-visible {
+    border-color: #0369a1;
+    outline: 3px solid #0369a1;
+    outline-offset: 2px;
   }
 
   .label {
@@ -174,13 +204,80 @@
   }
 }
 
+/* ── Scroll reveal ────────────────────────────────────────────
+   Applied by <Reveal>. Elements start slightly low and transparent; adding
+   `.reveal-in` fades them in while they slide up. 500ms, ease-out. A staggered
+   container sets `--reveal-delay` on each child so they arrive one after another.
+
+   Two rules keep this safe:
+   - The `[data-reveal]` flag is set by the component's own inline script the moment it
+     runs, so content is only ever hidden while the animation can actually play. With
+     JavaScript off or blocked, the page simply renders normally.
+   - `.reveal-first` is applied to the above-the-fold hero, which reveals on mount
+     rather than waiting to be scrolled to. */
+/* Only direct children of a `.reveal` block are hidden, and only while that block is
+   still waiting. A nested `.reveal` (a staggered list inside a revealed section) is a
+   child too, so it gets `:not(.reveal)` — otherwise the list would be hidden forever and
+   the section's `reveal-in` would never reach its items. */
+[data-reveal] .reveal:not(.reveal-in) > :not(.reveal) {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 500ms ease-out var(--reveal-delay, 0ms),
+    transform 500ms ease-out var(--reveal-delay, 0ms);
+}
+
+[data-reveal] .reveal.reveal-in > :not(.reveal) {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 500ms ease-out var(--reveal-delay, 0ms),
+    transform 500ms ease-out var(--reveal-delay, 0ms);
+}
+
+/* ── Reduced motion ───────────────────────────────────────────
+   One block for the whole site. When someone turns on "reduce motion" in their
+   device or OS settings, every animation and transition here stops: the mascot no
+   longer floats or wiggles, cards no longer hop in or slide, the celebration does
+   not bounce, and smooth scrolling becomes an instant jump.
+
+   The 1ms duration (rather than `none`) is deliberate: it still lets animations
+   "finish", so anything that reveals itself on animationend cannot get stuck. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.001ms !important;
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* Reveal-on-scroll content is simply present: no fade, no slide, no wait. */
+  [data-reveal] .reveal > :not(.reveal),
+  [data-reveal] .reveal.reveal-in > :not(.reveal) {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  /* Motion that exists only for decoration is removed outright. */
+  .animate-float-slow,
+  .animate-wiggle,
+  .animate-hop-in,
+  .animate-pop-check,
+  .animate-fade-up,
+  .animate-spin {
+    animation: none !important;
+  }
+
+  /* Hover and press movement becomes a colour change instead of a shift. */
+  .btn-primary:hover,
+  .card:hover,
+  [class*="hover:-translate"]:hover,
+  [class*="active:scale"]:active {
+    transform: none !important;
   }
 }

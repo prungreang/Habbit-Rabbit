@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Rabbit } from "@/components/Rabbit";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -43,6 +44,7 @@ export default function PrivacyPage() {
       </header>
 
       <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-4 pb-20 pt-4 sm:px-6">
+        <Reveal first>
         <div className="flex items-center gap-4">
           <Rabbit mood="happy" size={68} className="shrink-0 animate-float-slow" />
           <div>
@@ -65,7 +67,7 @@ export default function PrivacyPage() {
               <li key={s.id}>
                 <a
                   href={`#${s.id}`}
-                  className="text-sm font-semibold text-rabbit-secondary underline-offset-4 transition-colors hover:text-rabbit-primary hover:underline"
+                  className="text-sm font-semibold text-rabbit-secondary-ink underline-offset-4 transition-colors hover:text-rabbit-primary-ink hover:underline"
                 >
                   {s.title}
                 </a>
@@ -278,7 +280,7 @@ export default function PrivacyPage() {
             <p>
               Questions about privacy, or a request about your data? Email{" "}
               <EmailLink />, or use the{" "}
-              <Link href="/contact" className="font-semibold text-rabbit-secondary underline-offset-4 hover:underline">
+              <Link href="/contact" className="font-semibold text-rabbit-secondary-ink underline-offset-4 hover:underline">
                 contact form
               </Link>
               . A real person reads every message.
@@ -301,6 +303,7 @@ export default function PrivacyPage() {
             Terms of Service
           </Link>
         </div>
+        </Reveal>
       </main>
     </div>
   );
@@ -321,7 +324,7 @@ function EmailLink() {
   return (
     <a
       href={`mailto:${CONTACT_EMAIL}`}
-      className="font-semibold text-rabbit-primary underline-offset-4 hover:underline"
+      className="font-semibold text-rabbit-primary-ink underline-offset-4 hover:underline"
     >
       {CONTACT_EMAIL}
     </a>
@@ -334,7 +337,7 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="font-semibold text-rabbit-secondary underline-offset-4 hover:underline"
+      className="font-semibold text-rabbit-secondary-ink underline-offset-4 hover:underline"
     >
       {children}
       <span className="sr-only"> (opens in a new tab)</span>

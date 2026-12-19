@@ -7,14 +7,14 @@ import type { ContactMessage, Profile, Role } from "@/lib/types";
 import { useToast } from "../ToastProvider";
 
 const ROLE_STYLE: Record<Role, string> = {
-  admin: "bg-rabbit-primary/15 text-rabbit-primary",
-  moderator: "bg-rabbit-secondary/15 text-rabbit-secondary",
-  user: "bg-rabbit-accent/20 text-amber-700 dark:text-rabbit-accent",
+  admin: "bg-rabbit-primary/15 text-rabbit-primary-ink",
+  moderator: "bg-rabbit-secondary/15 text-rabbit-secondary-ink",
+  user: "bg-rabbit-accent/20 text-amber-700 dark:text-rabbit-accent-ink",
 };
 
 const STATUS_STYLE: Record<ContactMessage["status"], string> = {
-  new: "bg-rabbit-primary/15 text-rabbit-primary",
-  read: "bg-rabbit-secondary/15 text-rabbit-secondary",
+  new: "bg-rabbit-primary/15 text-rabbit-primary-ink",
+  read: "bg-rabbit-secondary/15 text-rabbit-secondary-ink",
   replied: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300",
 };
 
@@ -97,7 +97,7 @@ export function AdminDashboard({
     <section className="space-y-5" aria-labelledby="admin-heading">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-rabbit-primary">Staff area</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-rabbit-primary-ink">Staff area</p>
           <h1 id="admin-heading" className="mt-1 text-3xl font-extrabold sm:text-4xl">
             Admin
           </h1>
@@ -106,7 +106,7 @@ export function AdminDashboard({
             details stay private — this shows counts only.
           </p>
         </div>
-        <span className="chip bg-rabbit-primary/10 text-rabbit-primary">
+        <span className="chip bg-rabbit-primary/10 text-rabbit-primary-ink">
           <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5" /> Role-based access
         </span>
       </div>

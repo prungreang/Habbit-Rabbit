@@ -21,7 +21,7 @@ export default function ErrorBoundary({
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center px-4 text-center">
       <Rabbit mood="sleepy" size={130} className="animate-float-slow" />
-      <p className="mt-4 font-display text-5xl font-extrabold tracking-tight text-rabbit-secondary">500</p>
+      <p className="mt-4 font-display text-5xl font-extrabold tracking-tight text-rabbit-secondary-ink">500</p>
       <h1 className="mt-2 text-2xl font-extrabold sm:text-3xl">The rabbit tripped over a carrot</h1>
       <p className="mt-2 max-w-md text-sm muted">
         Something went wrong on our side, not yours. Your habits are safe. Try again in a moment.

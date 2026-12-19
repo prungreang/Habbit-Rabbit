@@ -4,6 +4,7 @@ import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { ContactForm } from "@/components/app/ContactForm";
 import { Rabbit } from "@/components/Rabbit";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -25,6 +26,7 @@ export default function ContactPage() {
       </header>
 
       <main id="main" className="mx-auto w-full max-w-2xl flex-1 px-4 pb-20 pt-6 sm:px-6">
+        <Reveal first>
         <div className="flex items-center gap-4">
           <Rabbit mood="happy" size={72} className="shrink-0 animate-float-slow" />
           <div>
@@ -42,6 +44,7 @@ export default function ContactPage() {
         <p className="mt-4 text-xs muted">
           We never sell your details, and we won&apos;t add you to a mailing list you didn&apos;t ask for.
         </p>
+        </Reveal>
       </main>
     </div>
   );

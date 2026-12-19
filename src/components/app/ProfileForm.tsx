@@ -99,7 +99,7 @@ export function ProfileForm({ profile, mode }: { profile: Profile; mode: "supaba
           </div>
           <div>
             <span className="label">Role</span>
-            <p className="chip bg-rabbit-secondary/15 text-rabbit-secondary capitalize">{profile.role}</p>
+            <p className="chip bg-rabbit-secondary/15 text-rabbit-secondary-ink capitalize">{profile.role}</p>
           </div>
         </div>
       </div>
@@ -167,7 +167,7 @@ export function ProfileForm({ profile, mode }: { profile: Profile; mode: "supaba
           href="/demo"
           className="mt-3 inline-flex items-center gap-2 rounded-2xl border border-rabbit-primary/40 bg-rabbit-primary/[.08] px-4 py-2.5 text-sm font-bold text-[rgb(var(--ink))] transition-colors hover:bg-rabbit-primary/15"
         >
-          <CloudUpload aria-hidden="true" className="h-4 w-4 text-rabbit-primary" />
+          <CloudUpload aria-hidden="true" className="h-4 w-4 text-rabbit-primary-ink" />
           Save Your Progress
           <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
         </Link>

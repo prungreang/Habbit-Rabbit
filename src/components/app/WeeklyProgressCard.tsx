@@ -87,7 +87,7 @@ export function WeeklyProgressCard({ habits, logs }: { habits: Habit[]; logs: Ha
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 id="weekly-progress-heading" className="flex items-center gap-2 text-lg font-extrabold">
-            <ChartColumn aria-hidden="true" className="h-5 w-5 text-rabbit-primary" />
+            <ChartColumn aria-hidden="true" className="h-5 w-5 text-rabbit-primary-ink" />
             Your week so far
           </h2>
           <p className="mt-1 text-sm muted">
@@ -164,10 +164,10 @@ export function WeeklyProgressCard({ habits, logs }: { habits: Habit[]; logs: Ha
                 key={habit.id}
                 className="inline-flex items-center gap-1.5 rounded-full border border-rabbit-accent/40 bg-rabbit-accent/[.10] px-2.5 py-1 text-xs font-semibold"
               >
-                <Flame aria-hidden="true" className="h-3.5 w-3.5 text-rabbit-accent" />
+                <Flame aria-hidden="true" className="h-3.5 w-3.5 text-rabbit-accent-ink" />
                 <span aria-hidden="true">{habit.emoji}</span>
                 <span className="max-w-32 truncate">{habit.title}</span>
-                <span className="text-rabbit-accent">
+                <span className="text-rabbit-accent-ink">
                   {streak > 0 ? `${streak} ${streak === 1 ? "day" : "days"}` : "fresh"}
                 </span>
               </li>
@@ -179,7 +179,7 @@ export function WeeklyProgressCard({ habits, logs }: { habits: Habit[]; logs: Ha
       <p className="mt-4 text-xs muted">
         Bars are just a mirror, not a scoreboard. A shorter bar is a week that needed something else from you —
         nothing is lost.{" "}
-        <Link href="/insights" className="font-semibold text-rabbit-secondary underline-offset-4 hover:underline">
+        <Link href="/insights" className="font-semibold text-rabbit-secondary-ink underline-offset-4 hover:underline">
           See four weeks and every habit
         </Link>
         .

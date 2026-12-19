@@ -53,7 +53,7 @@ export function SignInCard({ next = "/today", configured }: { next?: string; con
               <GoogleMark />
               Continue with Google
             </button>
-            <p id="google-hint" className="rounded-xl bg-rabbit-accent/15 px-3 py-2 text-xs leading-relaxed text-amber-800 dark:text-rabbit-accent">
+            <p id="google-hint" className="rounded-xl bg-rabbit-accent/15 px-3 py-2 text-xs leading-relaxed text-amber-800 dark:text-rabbit-accent-ink">
               Google sign-in switches on as soon as this app is connected to a Supabase project — set
               <code className="mx-1 rounded bg-black/5 px-1 py-0.5 font-mono text-[11px] dark:bg-white/10">NEXT_PUBLIC_SUPABASE_URL</code>
               and enable the Google provider. See <span className="font-semibold">README.md</span>.
@@ -71,7 +71,7 @@ export function SignInCard({ next = "/today", configured }: { next?: string; con
 
       <p className="mt-6 text-center text-xs leading-relaxed muted">
         By continuing you agree to be treated kindly. Questions?{" "}
-        <Link href="/contact" className="font-semibold text-rabbit-secondary underline-offset-2 hover:underline">
+        <Link href="/contact" className="font-semibold text-rabbit-secondary-ink underline-offset-2 hover:underline">
           Say hello
         </Link>
         .

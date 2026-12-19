@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getAppData } from "@/lib/data";
 import { NavBar } from "@/components/NavBar";
 import { WeekBoard } from "@/components/app/WeekBoard";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Week",
@@ -19,7 +20,9 @@ export default async function WeekPage() {
     <>
       <NavBar notifications={data.notifications} role={data.profile.role} />
       <main id="main" className="mx-auto w-full max-w-6xl px-4 pb-24 pt-6 sm:px-6 sm:pt-8">
+        <Reveal first>
         <WeekBoard habits={data.habits} logs={data.logs} />
+        </Reveal>
       </main>
     </>
   );

@@ -13,6 +13,7 @@ import {
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Rabbit } from "@/components/Rabbit";
+import { Reveal } from "@/components/Reveal";
 import { getSession } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -63,17 +64,17 @@ export default async function HomePage() {
 
       <main id="main" className="flex-1">
         {/* Hero */}
-        <section className="mx-auto w-full max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-16">
+        <Reveal as="section" first className="mx-auto w-full max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-16">
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>
-              <span className="chip bg-rabbit-primary/12 text-rabbit-primary">
+              <span className="chip bg-rabbit-primary/12 text-rabbit-primary-ink">
                 <Sparkles aria-hidden="true" className="h-3.5 w-3.5" />
                 A habit tracker with no streak to lose
               </span>
               <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
                 Small wins.
                 <br />
-                <span className="bg-gradient-to-r from-rabbit-primary via-purple-400 to-rabbit-secondary bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#A21CAF] via-purple-600 to-[#0369A1] bg-clip-text text-transparent dark:from-[#F0ABFC] dark:via-purple-300 dark:to-[#7DD3FC]">
                   Zero pressure.
                 </span>
               </h1>
@@ -92,7 +93,7 @@ export default async function HomePage() {
               <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-1.5">
                 {NO_LIST.map((item) => (
                   <li key={item} className="flex items-center gap-1.5 text-xs font-semibold muted">
-                    <span aria-hidden="true" className="text-rabbit-primary">
+                    <span aria-hidden="true" className="text-rabbit-primary-ink">
                       ✕
                     </span>
                     {item}
@@ -106,7 +107,7 @@ export default async function HomePage() {
               <div className="card overflow-hidden p-5">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-widest text-rabbit-primary">Tuesday</p>
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-rabbit-primary-ink">Tuesday</p>
                     <p className="flex items-center gap-1.5 font-display text-xl font-extrabold">
                       Hi Bunny
                       <Rabbit size={22} mood="happy" />
@@ -147,18 +148,18 @@ export default async function HomePage() {
                   ))}
                 </ul>
                 <div className="mt-4 flex items-center gap-2 rounded-2xl bg-rabbit-accent/15 px-3 py-2">
-                  <Sparkles aria-hidden="true" className="h-4 w-4 shrink-0 text-rabbit-accent" />
-                  <p className="text-[11px] font-semibold text-amber-800 dark:text-rabbit-accent">
+                  <Sparkles aria-hidden="true" className="h-4 w-4 shrink-0 text-rabbit-accent-ink" />
+                  <p className="text-[11px] font-semibold text-amber-800 dark:text-rabbit-accent-ink">
                     Two checked off. That counts. Truly.
                   </p>
                 </div>
               </div>
             </div>
           </div>
-        </section>
+        </Reveal>
 
         {/* Features */}
-        <section aria-labelledby="features-heading" className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
+        <Reveal as="section" aria-labelledby="features-heading" className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
           <h2 id="features-heading" className="text-2xl font-extrabold sm:text-3xl">
             Everything you need. Nothing that nags.
           </h2>
@@ -166,24 +167,24 @@ export default async function HomePage() {
             Built for people who have tried the streak apps and quietly quit. Every feature here assumes you&apos;re
             doing your best.
           </p>
-          <ul className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal as="ul" stagger={80} className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map(({ icon: Icon, title, body }) => (
               <li
                 key={title}
                 className="card group p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-glow"
               >
-                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-rabbit-primary/12 text-rabbit-primary transition-transform duration-300 group-hover:scale-110">
+                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-rabbit-primary/12 text-rabbit-primary-ink transition-transform duration-300 group-hover:scale-110">
                   <Icon aria-hidden="true" className="h-5 w-5" />
                 </span>
                 <h3 className="mt-3 text-base font-extrabold">{title}</h3>
                 <p className="mt-1 text-sm leading-relaxed muted">{body}</p>
               </li>
             ))}
-          </ul>
-        </section>
+          </Reveal>
+        </Reveal>
 
         {/* Philosophy */}
-        <section aria-labelledby="ethos-heading" className="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-6">
+        <Reveal as="section" aria-labelledby="ethos-heading" className="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-6">
           <div className="card overflow-hidden bg-gradient-to-br from-rabbit-primary/[.09] via-transparent to-rabbit-secondary/[.09] p-6 sm:p-10">
             <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
               <div>
@@ -194,7 +195,7 @@ export default async function HomePage() {
                   We removed the mechanics that make habit apps stressful. No streaks to protect, no XP, no ranks, no
                   public profiles. Just your days, and a rabbit that&apos;s glad you showed up.
                 </p>
-                <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
+                <Reveal as="ul" stagger={70} className="mt-5 grid gap-2.5 sm:grid-cols-2">
                   {[
                     { icon: Heart, text: "Celebrates one check-off as much as ten" },
                     { icon: Lock, text: "Private by default, sharing is opt-in" },
@@ -202,21 +203,21 @@ export default async function HomePage() {
                     { icon: BarChart3, text: "Reports only when you ask for one" },
                   ].map(({ icon: Icon, text }) => (
                     <li key={text} className="flex items-start gap-2.5 text-sm">
-                      <Icon aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-rabbit-primary" />
+                      <Icon aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-rabbit-primary-ink" />
                       <span>{text}</span>
                     </li>
                   ))}
-                </ul>
+                </Reveal>
               </div>
               <div className="flex justify-center">
                 <Rabbit mood="sleepy" size={180} className="animate-float-slow" />
               </div>
             </div>
           </div>
-        </section>
+        </Reveal>
 
         {/* Open-source CTA — sits directly above the footer. */}
-        <section aria-labelledby="code-heading" className="px-4 pb-12 sm:px-6">
+        <Reveal as="section" aria-labelledby="code-heading" className="px-4 pb-12 sm:px-6">
           <div className="mx-auto w-full max-w-6xl">
             <div className="card flex flex-col items-center gap-5 p-6 text-center sm:flex-row sm:justify-between sm:p-8 sm:text-left">
               <div>
@@ -240,7 +241,7 @@ export default async function HomePage() {
               </a>
             </div>
           </div>
-        </section>
+        </Reveal>
       </main>
 
       <footer className="border-t border-[rgb(var(--line))] px-4 py-8 sm:px-6">
@@ -248,23 +249,23 @@ export default async function HomePage() {
           <Logo />
           <p className="text-xs muted">Made with care. No streaks were harmed.</p>
           <nav aria-label="Footer" className="flex gap-4 text-xs font-semibold muted">
-            <Link href="/contact" className="transition-colors hover:text-rabbit-primary">
+            <Link href="/contact" className="transition-colors hover:text-rabbit-primary-ink">
               Contact
             </Link>
-            <Link href="/privacy" className="transition-colors hover:text-rabbit-primary">
+            <Link href="/privacy" className="transition-colors hover:text-rabbit-primary-ink">
               Privacy
             </Link>
-            <Link href="/terms" className="transition-colors hover:text-rabbit-primary">
+            <Link href="/terms" className="transition-colors hover:text-rabbit-primary-ink">
               Terms
             </Link>
-            <Link href="/sign-in" className="transition-colors hover:text-rabbit-primary">
+            <Link href="/sign-in" className="transition-colors hover:text-rabbit-primary-ink">
               Sign in
             </Link>
             <a
               href="https://github.com/prungreang/Habbit-Rabbit"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 transition-colors hover:text-rabbit-primary"
+              className="flex items-center gap-1.5 transition-colors hover:text-rabbit-primary-ink"
             >
               <GitHubMark />
               GitHub

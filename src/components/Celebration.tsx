@@ -45,7 +45,7 @@ export function Celebration({ message, onDone }: { message: string | null; onDon
           <span
             key={i}
             aria-hidden="true"
-            className="absolute animate-float-slow text-rabbit-accent"
+            className="absolute animate-float-slow text-rabbit-accent-ink"
             style={{
               left: `${s.left}%`,
               top: `${-20 + (i % 3) * 70}%`,
@@ -59,7 +59,7 @@ export function Celebration({ message, onDone }: { message: string | null; onDon
         <div className="card relative flex max-w-xs flex-col items-center gap-2 px-8 py-7 text-center">
           <Rabbit mood="cheer" size={96} className="animate-float-slow" />
           <p className="font-display text-lg font-extrabold leading-tight">{message}</p>
-          <p className="flex items-center gap-1 text-xs font-semibold text-rabbit-primary">
+          <p className="flex items-center gap-1 text-xs font-semibold text-rabbit-primary-ink">
             <Sparkles aria-hidden="true" className="h-3.5 w-3.5" />
             That counts. Truly.
           </p>

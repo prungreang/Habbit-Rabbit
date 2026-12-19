@@ -37,6 +37,8 @@ export function weekDates(startIso: string): string[] {
 
 export const WEEKDAY_LABELS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 export const WEEKDAY_LETTERS = ["S", "M", "T", "W", "T", "F", "S"];
+/** Full names, for anything a screen reader announces (single letters repeat). */
+export const WEEKDAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 export function prettyDate(iso: string): string {
   return fromISODate(iso).toLocaleDateString(undefined, {
